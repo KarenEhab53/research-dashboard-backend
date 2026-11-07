@@ -74,12 +74,14 @@ export const adminSectionQuerySchema = z.object({
   month: optInt(1, 12),
   year: optInt(2000, 2100),
   userId: objectId,
+  departmentId: objectId,
   search: optStr,
 });
 
 export const overviewQuerySchema = z.object({
   month: optInt(1, 12),
   year: optInt(2000, 2100),
+  departmentId: objectId,
 });
 
 export const summaryQuerySchema = overviewQuerySchema;

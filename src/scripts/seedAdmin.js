@@ -3,6 +3,7 @@
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import { User } from '../models/User.js';
+import { ensureDepartments } from '../services/departments.js';
 
 const name = process.env.ADMIN_NAME || 'مسؤول النظام';
 const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
@@ -13,6 +14,8 @@ async function run() {
     throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 8 characters) in .env first.');
   }
   await connectDB();
+  const created = await ensureDepartments();
+  console.log(created ? `Seeded ${created} department(s)` : 'Departments already exist');
 
   const existing = await User.findOne({ email });
   if (existing) {

@@ -54,6 +54,7 @@ export const createRecord = asyncHandler(async (req, res) => {
   const now = new Date();
   const record = await Record.create({
     user: req.user._id,
+    department: req.user.department._id,
     section: req.params.section,
     category: category.key,
     month: req.body.month ?? now.getMonth() + 1,

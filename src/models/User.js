@@ -7,6 +7,8 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     jobTitle: { type: String, trim: true, maxlength: 120 },
     role: { type: String, enum: ['admin', 'researcher'], default: 'researcher', index: true },
+    // Every researcher belongs to exactly one department. Admins are not tied to a department.
+    department: { type: mongoose.Schema.Types.ObjectId, ref: 'Department', index: true },
     password: { type: String, required: true, select: false },
     isActive: { type: Boolean, default: true },
     mustChangePassword: { type: Boolean, default: false },
@@ -15,6 +17,10 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+userSchema.pre('validate', function () {
+  if (this.role === 'researcher' && !this.department) this.invalidate('department', 'القسم مطلوب للباحث');
+});
 
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;

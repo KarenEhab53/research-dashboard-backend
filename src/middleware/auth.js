@@ -14,7 +14,7 @@ export const protect = asyncHandler(async (req, _res, next) => {
   }
   if (decoded.purpose) throw new AppError('رمز غير صالح', 401);
 
-  const user = await User.findById(decoded.id);
+  const user = await User.findById(decoded.id).populate('department', 'name nameAr code isActive');
   if (!user) throw new AppError('المستخدم غير موجود', 401);
   if (!user.isActive) throw new AppError('هذا الحساب موقوف، تواصل مع مسؤول النظام', 403);
 

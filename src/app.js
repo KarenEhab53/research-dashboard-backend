@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import morgan from 'morgan';
 import mongoSanitize from 'express-mongo-sanitize';
+import rateLimit from 'express-rate-limit';
 import { env, isProd } from './config/env.js';
 import routes from './routes/index.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
@@ -24,6 +25,19 @@ app.use(
 app.use(express.json({ limit: '1mb' }));
 app.use(mongoSanitize());
 if (env.nodeEnv !== 'test') app.use(morgan(isProd ? 'combined' : 'dev'));
+
+// Global brake against scraping / brute force; the auth routes have their own, stricter limits.
+app.use(
+  '/api',
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 1000,
+    standardHeaders: true,
+    legacyHeaders: false,
+    skip: () => env.nodeEnv === 'test',
+    message: { success: false, message: 'طلبات كثيرة، حاول مرة أخرى بعد قليل' },
+  })
+);
 
 app.use('/api', routes);
 

@@ -5,6 +5,8 @@ import mongoose from 'mongoose';
 const recordSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    // Copied from the researcher's department when the record is created (kept in sync if the researcher moves).
+    department: { type: mongoose.Schema.Types.ObjectId, ref: 'Department', required: true, index: true },
     section: { type: String, required: true },
     category: { type: String, required: true, default: 'default' },
     month: { type: Number, min: 1, max: 12, required: true },
@@ -14,6 +16,7 @@ const recordSchema = new mongoose.Schema(
   { timestamps: true, minimize: false }
 );
 
+recordSchema.index({ section: 1, department: 1, year: 1, month: 1 });
 recordSchema.index({ section: 1, year: 1, month: 1, user: 1 });
 recordSchema.index({ user: 1, section: 1, createdAt: -1 });
 

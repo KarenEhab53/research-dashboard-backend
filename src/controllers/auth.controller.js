@@ -6,6 +6,7 @@ import { AppError, asyncHandler } from '../utils/AppError.js';
 import { signAccessToken, signResetToken, verifyToken } from '../utils/token.js';
 import { generateOtp, hashOtp, safeEqual } from '../utils/crypto.js';
 import { sendOtpEmail } from '../services/mailer.js';
+import { departmentPublic } from '../services/departments.js';
 
 const MAX_OTP_ATTEMPTS = 5;
 const RESEND_COOLDOWN_MS = 55 * 1000;
@@ -17,12 +18,13 @@ export const userPayload = (u) => ({
   email: u.email,
   role: u.role,
   jobTitle: u.jobTitle || null,
+  department: departmentPublic(u.department),
   mustChangePassword: !!u.mustChangePassword,
 });
 
 export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
-  const user = await User.findOne({ email }).select('+password');
+  const user = await User.findOne({ email }).select('+password').populate('department', 'name nameAr code');
 
   const ok = user ? await user.comparePassword(password) : await bcrypt.compare(password, DUMMY_HASH).then(() => false);
   if (!ok) throw new AppError('البريد الإلكتروني أو كلمة المرور غير صحيحة', 401);
@@ -122,7 +124,7 @@ export const resetPassword = asyncHandler(async (req, res) => {
 
 export const changePassword = asyncHandler(async (req, res) => {
   const { currentPassword, newPassword } = req.body;
-  const user = await User.findById(req.user._id).select('+password');
+  const user = await User.findById(req.user._id).select('+password').populate('department', 'name nameAr code');
 
   if (!(await user.comparePassword(currentPassword))) throw new AppError('كلمة المرور الحالية غير صحيحة', 400);
 

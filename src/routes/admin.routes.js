@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { protect, requirePasswordChanged, restrictTo } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { loadSection } from '../utils/records.js';
+import { createDepartment, departmentsWithStats, updateDepartment } from '../controllers/departments.controller.js';
+import { createDepartmentSchema, updateDepartmentSchema } from '../validators/department.schemas.js';
 import { exportSection, getOverview, listSectionByUser } from '../controllers/admin.controller.js';
 import {
   createResearcher,
@@ -24,6 +26,11 @@ const router = Router();
 router.use(protect, requirePasswordChanged, restrictTo('admin'));
 
 router.get('/overview', validate(overviewQuerySchema, 'query'), getOverview);
+
+// departments management
+router.get('/departments', departmentsWithStats);
+router.post('/departments', validate(createDepartmentSchema), createDepartment);
+router.put('/departments/:id', validate(updateDepartmentSchema), updateDepartment);
 
 // researchers management
 router.get('/researchers', validate(researchersQuerySchema, 'query'), listResearchers);

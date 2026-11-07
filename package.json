@@ -8,7 +8,8 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
-    "test:mail": "node src/scripts/testMail.js"
+    "test:mail": "node src/scripts/testMail.js",
+    "seed:departments": "node src/scripts/seedDepartments.js"
   },
   "engines": {
     "node": ">=18"
