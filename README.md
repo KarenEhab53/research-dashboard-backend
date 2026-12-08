@@ -7,7 +7,7 @@ Node.js + Express + MongoDB (Mongoose). معهد بحوث الإلكترونيا
 ```bash
 npm install
 cp .env.example .env      # عدّلي القيم (MONGODB_URI, JWT_SECRET, SMTP_*, ADMIN_*)
-npm run seed:admin        # بيعمل أول حساب أدمن + الأقسام الـ8 (آمن لو اتشغّل تاني)
+npm run seed:admin        # بيعمل أول حساب أدمن + الأقسام الـ9 (آمن لو اتشغّل تاني)
 npm run dev               # http://localhost:5000/api
 ```
 
@@ -17,15 +17,15 @@ npm run dev               # http://localhost:5000/api
 
 ## الأقسام (Departments)
 
-8 أقسام من ملف `ERI_Departments.xlsx` بتتعمل تلقائيًا (عند تشغيل السيرفر أو `npm run seed:admin` أو `npm run seed:departments`):
+9 أقسام/معامل بتتعمل تلقائيًا (عند تشغيل السيرفر أو `npm run seed:admin` أو `npm run seed:departments`):
 
-`CSD` الحاسبات والنظم | `INF` المعلوماتية | `MIC` الإلكترونيات الدقيقة | `MSE` الميكروستريب | `MWE` الميكروويف | `PV` الخلايا الكهروضوئية | `PE` إلكترونيات القوى | `NANO` معمل النانو
+`CSD` الحاسبات والنظم | `MIC` الإلكترونيات الدقيقة | `MWE` هندسة الموجات الميكروية | `PE` إلكترونيات الطاقة العالية | `INF` بحوث المعلوماتية | `MSE` الدوائر الشريطية | `PV` الخلايا الضوئية | `CLD` معمل الحوسبة السحابية | `NANO` معمل النانوتكنولوجي
 
 - **كل باحث لازم يتبع قسم واحد**: `departmentId` مطلوب عند إنشاء الباحث (وقاعدة البيانات نفسها بترفض باحث من غير قسم).
 - **كل سجل بيتسجّل بقسم الباحث تلقائيًا** (الباحث مش بيبعته ومش بيقدر يزوّره).
 - لو الأدمن نقل باحث لقسم تاني، **كل سجلاته بتتنقل معاه** عشان التقارير تفضل صح.
 - الأدمن يقدر يفلتر **كل حاجة بالقسم**: الإحصائيات، عرض القسم مجمّع بالباحث، قائمة الباحثين، وتصدير Excel.
-- الأسماء العربية للأقسام ترجمتي، وتقدري تعدّليها من `src/config/departments.js` أو من الـ API (`PUT /api/admin/departments/:id`).
+- الأسماء العربية هي اللي اختارتيها، والقواعد القديمة بتتحدّث تلقائيًا عند تشغيل السيرفر. وتقدري تعدّليها من `src/config/departments.js` أو من الـ API (`PUT /api/admin/departments/:id`).
 
 ## الأدوار
 
@@ -60,7 +60,7 @@ npm run dev               # http://localhost:5000/api
 | Method | Path | ملاحظات |
 |---|---|---|
 | GET | `/api/sections` | تعريف كل الأقسام: الحقول، الـ labels، خيارات الـ dropdown |
-| GET | `/api/departments` | الأقسام الـ8 للـ dropdowns (أدمن: `?all=true` يضيف الموقوفة) |
+| GET | `/api/departments` | الأقسام الـ9 للـ dropdowns (أدمن: `?all=true` يضيف الموقوفة) |
 | GET | `/api/records/summary?month&year` | كروت الصفحة الرئيسية + آخر التعديلات |
 | GET | `/api/records/:section?category&month&year&search&page&limit` | جدول الباحث |
 | POST | `/api/records/:section` | `{ category, month?, year?, data:{...} }` |
